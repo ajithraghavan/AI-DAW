@@ -2,6 +2,11 @@
 
 Pull requests are reviewed against these rules. Check every new or touched file before opening one.
 
+## Current Work
+
+The roadmap and open tasks are in `plans/agentic-daw-todo.md`. Read it before starting a task, tick off what you finish,
+and add any follow-up work you find.
+
 ## Code Style
 
 ### Comments and layout
