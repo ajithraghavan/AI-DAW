@@ -1,4 +1,4 @@
-import {EmptyExec, Func, Nullable, Point, Selection, Terminable} from "@opendaw/lib-std"
+import {EmptyExec, Func, isNull, Nullable, Point, Selection, Terminable} from "@opendaw/lib-std"
 import {Surface} from "@/ui/surface/Surface.tsx"
 import {FloatingTextInput} from "@/ui/components/FloatingTextInput.tsx"
 import {Events} from "@opendaw/lib-dom"
@@ -18,8 +18,9 @@ export const installValueInput = <T>({element, selection, getter, setter}: Const
             onDeselected: (adapter: T) => {if (lastSelected === adapter) {lastSelected = null}}
         }),
         Events.subscribe(element, "keydown", event => {
-            if (lastSelected === null) {return}
+            if (isNull(lastSelected)) {return}
             if (event.key === "Enter") {
+                event.stopPropagation()
                 const shown = lastSelected
                 const resolvers = Promise.withResolvers<string>()
                 const surface = Surface.get(element)

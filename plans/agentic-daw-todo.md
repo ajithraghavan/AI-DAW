@@ -17,11 +17,18 @@ Agent loop → agent tools → open project
 
 ## 1. Enter returns to the start
 
-- [ ] Add a `position-home` shortcut on Enter and Numpad Enter that calls `engine.setPosition(0)`
-- [ ] Do nothing while a dialog is open, on the Sample Editor page, or while recording or counting in
-- [ ] Test in the browser, including text fields and the automation curve input
+- [x] Add a `position-home` shortcut on Enter and Numpad Enter that calls `engine.setPosition(0)`
+- [x] Do nothing while a dialog is open, on the Sample Editor page, or while recording or counting in
+- [x] Test in the browser, including text fields and the automation curve input
 
 Done when: Enter moves the playhead to the start, and every existing use of Enter still works.
+
+Both keys have separate bindings in Preferences and share one action. The shortcut checks whether it can run
+before cancelling the browser's default action. Editors keep Enter when opening a value input.
+
+In Chromium, both keys returned the playhead from bar 5 to bar 1. Playback continued after seeking.
+Neither key moved the playhead during count-in or recording, in the Sample Editor, or with a dialog open.
+Text entry, Spotlight, button activation, and editing an automation point and curve all worked without seeking.
 
 ## 2. Simple working agent
 

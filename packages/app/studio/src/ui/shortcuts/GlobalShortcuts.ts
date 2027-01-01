@@ -35,6 +35,14 @@ export const GlobalShortcutsFactory = ShortcutValidator.validate({
         description: "Save project as new file"
     },
     ...CommonShortcuts.Position,
+    "position-home": {
+        shortcut: Shortcut.of(Key.Enter),
+        description: "Move the playhead to the start"
+    },
+    "position-home-numpad": {
+        shortcut: Shortcut.of(Key.NumpadEnter),
+        description: "Move the playhead to the start (numpad)"
+    },
     "toggle-playback": {
         shortcut: Shortcut.of(Key.Space),
         description: "Start or pause playback"

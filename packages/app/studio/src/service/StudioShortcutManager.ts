@@ -28,6 +28,7 @@ import {ChordTrackShortcuts, ChordTrackShortcutsFactory} from "@/ui/shortcuts/Ch
 import {RouteLocation} from "@opendaw/lib-jsx"
 import {CreateTrack} from "@/ui/browse/CreateTrackButtons"
 import {ShortcutStorage} from "@/service/ShortcutStorage"
+import {SampleEditorRoute} from "@/service/SampleEditorService"
 import {TimeSelectionShortcuts, TimeSelectionShortcutsFactory} from "@/ui/shortcuts/TimeSelectionShortcuts"
 import {EuclidShortcuts, EuclidShortcutsFactory} from "@/ui/shortcuts/EuclidShortcuts"
 
@@ -80,6 +81,13 @@ export namespace StudioShortcutManager {
             }
         } = service
         const gs = GlobalShortcuts
+        const positionHome = () => engine.setPosition(0)
+        const canPositionHome = (event: KeyboardEvent): boolean =>
+            !event.defaultPrevented && !event.isComposing && !isRecording.getValue() && !isCountingIn.getValue()
+            && RouteLocation.get().path !== SampleEditorRoute
+            && isNull(document.querySelector("dialog[open]"))
+            && !event.composedPath().some(target => target instanceof HTMLElement
+                && (target.isContentEditable || target.matches("dialog, button, a[href], select, summary")))
         if (ShortcutStorage.load(Contexts, localStorage)) {console.debug("Custom shortcuts loaded.")}
         return Terminable.many(
             gc.register(gs["group-tracks"].shortcut, () => service.runIfProject(TrackGrouping.groupSelectedTracks)),
@@ -101,6 +109,8 @@ export namespace StudioShortcutManager {
                     engine.setPosition(Math.max(0, snapping.ceil(pos) - snapping.value(pos)))
                 }
             }, {allowRepeat: true}),
+            gc.register(gs["position-home"].shortcut, positionHome, {when: canPositionHome}),
+            gc.register(gs["position-home-numpad"].shortcut, positionHome, {when: canPositionHome}),
             gc.register(gs["toggle-playback"].shortcut, () => {
                 const {engine} = service
                 const isPlaying = engine.isPlaying.getValue()

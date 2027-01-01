@@ -66,6 +66,7 @@ export class ShortcutManager {
             if (!options.activeInTextField && Events.isTextInput(event.target)) {continue}
             if (!options.allowRepeat && event.repeat) {continue}
             if (!shortcut.matches(event)) {continue}
+            if (options.when?.(event) === false) {continue}
             if (options.preventDefault ?? true) {event.preventDefault()}
             const returnValue: unknown = consume()
             return returnValue !== false // everything counts as consumed unless one specifically returns false
@@ -262,6 +263,7 @@ export class Shortcut {
 }
 
 export type ShortcutOptions = {
+    readonly when?: Predicate<KeyboardEvent>
     readonly preventDefault?: boolean
     readonly allowRepeat?: boolean
     readonly activeInTextField?: boolean
